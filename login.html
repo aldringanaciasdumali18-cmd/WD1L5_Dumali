@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- WD1-L5: StudyPlanner - Login Page -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyPlanner - Login to your account">
+  <title>Login | StudyPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth">
+
+  <main class="auth-box">
+    <header class="auth-header">
+      <h1 class="brand">Study<span class="brand-accent">Planner</span></h1>
+      <p class="tagline">Welcome back. Your tasks are waiting.</p>
+    </header>
+
+    <div class="auth-card">
+      <form id="loginForm" class="auth-form" novalidate>
+        <h2>Sign in</h2>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" placeholder="Enter your username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+        </div>
+
+        <label class="inline">
+          <input type="checkbox" id="togglePassword" aria-label="Show password">
+          <span>Show password</span>
+        </label>
+
+        <button type="submit" class="btn btn-block">Sign in</button>
+
+        <p id="message" class="message" role="alert" aria-live="polite"></p>
+      </form>
+
+      <footer class="auth-footer">
+        <p class="switch">Don't have an account? <a href="register.html">Create one</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Storage must load first -->
+  <script src="js/storage.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

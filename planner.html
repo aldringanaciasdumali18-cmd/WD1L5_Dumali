@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- WD1-L5: StudyPlanner - Planner Page (Main App) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyPlanner - Manage your tasks and deadlines">
+  <title>My Planner | StudyPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+
+  <!-- Top Navigation -->
+  <header class="nav" role="banner">
+    <div class="nav-left">
+      <a href="planner.html" class="nav-brand" aria-label="StudyPlanner Home">Study<span>Planner</span></a>
+      <div class="nav-divider" aria-hidden="true"></div>
+      <div class="nav-search" role="search">
+        <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="18" height="18">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks" autocomplete="off">
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user">
+        <div class="nav-user-avatar" id="userAvatar" aria-hidden="true"></div>
+        <span>Hi, <strong id="userName"></strong></span>
+      </div>
+      <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" aria-label="Log out">Log out</button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="main-layout" role="main">
+
+    <!-- Sidebar: Stats + Add Task Form -->
+    <aside class="sidebar" aria-label="Task management">
+      <!-- Stat Cards -->
+      <section class="panel stats-panel" aria-labelledby="statsTitle">
+        <h2 class="panel-title" id="statsTitle">
+          <svg class="panel-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="20" height="20">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"></path>
+          </svg>
+          Overview
+        </h2>
+        <div class="stats-grid" role="region" aria-label="Task statistics">
+          <div class="stat-card">
+            <span class="stat-value" id="statTotal">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statDone">0</span>
+            <span class="stat-label">Done</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statLate">0</span>
+            <span class="stat-label">Overdue</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Task Form -->
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 class="panel-title" id="formTitle">
+          <svg class="panel-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="20" height="20">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          New Task
+        </h2>
+
+        <form id="taskForm" class="task-form" novalidate>
+          <div class="form-group">
+            <label for="title">Task name <span aria-hidden="true">*</span></label>
+            <input type="text" id="title" name="title" placeholder="e.g. Finish lab report" required maxlength="100">
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject <span aria-hidden="true">*</span></label>
+            <input type="text" id="subject" name="subject" placeholder="e.g. Web Development" required maxlength="50">
+          </div>
+
+          <div class="form-group">
+            <label for="due">Due date <span aria-hidden="true">*</span></label>
+            <input type="date" id="due" name="due" required>
+          </div>
+
+          <div class="form-group">
+            <label for="priority">Priority <span aria-hidden="true">*</span></label>
+            <select id="priority" name="priority" required>
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <!-- Priority preview -->
+          <div class="priority-preview" aria-hidden="true">
+            <span>Priority:</span>
+            <span class="priority-dot" id="priorityDot" data-priority="Medium"></span>
+            <span id="priorityLabel">Medium</span>
+          </div>
+
+          <button type="submit" class="btn btn-block">Add Task</button>
+          <p id="formMessage" class="message" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+    </aside>
+
+    <!-- Main Content: Filters + Task List -->
+    <section class="main-content" aria-label="Task list">
+      <header class="main-header">
+        <h1 class="main-title">My Tasks</h1>
+        <div class="main-actions">
+          <button type="button" id="clearDoneBtn" class="btn btn-outline btn-sm" aria-label="Clear completed tasks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="16" height="16">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Clear Completed
+          </button>
+        </div>
+      </header>
+
+      <!-- Filter Chips -->
+      <div class="filter-group" id="filters" role="tablist" aria-label="Filter tasks">
+        <button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true" aria-controls="taskList">All</button>
+        <button type="button" class="filter-chip" data-filter="pending" role="tab" aria-selected="false" aria-controls="taskList">Pending</button>
+        <button type="button" class="filter-chip" data-filter="done" role="tab" aria-selected="false" aria-controls="taskList">Done</button>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" role="status" aria-live="polite">
+        <div class="empty-icon" aria-hidden="true">📝</div>
+        <h2 class="empty-title">No tasks yet</h2>
+        <p class="empty-text">Add your first task to get started</p>
+      </div>
+
+      <!-- Task List -->
+      <ul class="task-list" id="taskList" role="list" aria-label="Tasks"></ul>
+    </section>
+  </main>
+
+  <!-- Scripts: storage must load first -->
+  <script src="js/storage.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>
